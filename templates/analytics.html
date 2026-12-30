@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block header_title %}Analytics{% endblock %}
+{% block header_subtitle %}Visualize cash flow trends, daily spend, and payment habits.{% endblock %}
+
+{% block header_actions %}
+  <div class="segmented" id="rangeSelector">
+    <button type="button" data-months="3">3M</button>
+    <button type="button" data-months="6" class="active">6M</button>
+    <button type="button" data-months="12">12M</button>
+  </div>
+  <div class="period-picker" id="analyticsPeriodPicker" data-year="{{ selected_year }}" data-month="{{ selected_month }}">
+    <button type="button" data-step="-1" aria-label="Previous month">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <span class="period-label" id="analyticsPeriodLabel"></span>
+    <button type="button" data-step="1" aria-label="Next month">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+{% endblock %}
+
+{% block content %}
+  <!-- Cash Flow Trend -->
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Income vs Expenses & Net Trend</h2>
+        <p class="card-subtitle" id="analyticsTrendSubtitle">6-month historical comparison</p>
+      </div>
+    </div>
+    <div class="chart-box" style="height:310px;">
+      <canvas id="analyticsCashflowChart"></canvas>
+    </div>
+  </section>
+
+  <!-- Daily Spending + Payment Methods -->
+  <section class="grid-2-1">
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Daily Spending Activity</h2>
+          <p class="card-subtitle">Expenses plotted across every day of the selected month</p>
+        </div>
+      </div>
+      <div class="chart-box chart-box-sm">
+        <canvas id="analyticsDailyChart"></canvas>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Payment Methods</h2>
+          <p class="card-subtitle">How expenses are paid this month</p>
+        </div>
+      </div>
+      <div class="donut-layout">
+        <div class="donut-wrap" style="height:185px;">
+          <canvas id="analyticsPaymentChart"></canvas>
+        </div>
+        <div class="legend-list" id="analyticsPaymentLegend"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Expense vs Income Category Breakdowns -->
+  <section class="grid-1-1">
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Top Expense Categories</h2>
+          <p class="card-subtitle">Share of monthly spending by category</p>
+        </div>
+      </div>
+      <div id="analyticsExpenseList" class="budget-mini-list"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Income Sources</h2>
+          <p class="card-subtitle">Breakdown of earnings this month</p>
+        </div>
+      </div>
+      <div id="analyticsIncomeList" class="budget-mini-list"></div>
+    </article>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/analytics.js') }}" defer></script>
+{% endblock %}

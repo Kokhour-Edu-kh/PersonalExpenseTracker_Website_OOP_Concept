@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ current_theme }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }} — {{ app_name }}</title>
+  <meta name="description" content="{{ app_name }} — {{ app_tagline }}">
+
+  <!-- Typography: Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Modular Design System -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile backdrop -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <a href="{{ url_for('pages.dashboard') }}" class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17L10 12L14 15L19 7"/>
+            <path d="M15 7H19V11"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">{{ app_name }}</span>
+          <span class="brand-tagline">{{ app_tagline }}</span>
+        </div>
+      </a>
+
+      <button type="button" class="btn sidebar-cta" data-action="open-tx-modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add Transaction
+      </button>
+
+      <div class="sidebar-section-label">Workspace</div>
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('pages.dashboard') }}" class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Dashboard
+        </a>
+        <a href="{{ url_for('pages.transactions') }}" class="nav-item {% if active_page == 'transactions' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h14l-4-4"/><path d="M17 14H3l4 4"/></svg>
+          Transactions
+        </a>
+        <a href="{{ url_for('pages.budgets') }}" class="nav-item {% if active_page == 'budgets' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          Budgets
+        </a>
+        <a href="{{ url_for('pages.analytics') }}" class="nav-item {% if active_page == 'analytics' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+          Analytics
+        </a>
+
+        <div class="sidebar-section-label" style="margin-top: 18px;">Manage</div>
+        <a href="{{ url_for('pages.categories') }}" class="nav-item {% if active_page == 'categories' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Categories
+        </a>
+        <a href="{{ url_for('pages.settings') }}" class="nav-item {% if active_page == 'settings' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-badge">
+          <span class="sidebar-dot"></span>
+          <span>SQLite Local</span>
+        </div>
+        <button type="button" class="theme-btn" data-action="toggle-theme" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-heading">{% block header_title %}{{ page_title }}{% endblock %}</h1>
+            <p class="page-subheading">{% block header_subtitle %}{{ app_tagline }}{% endblock %}</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          {% block header_actions %}{% endblock %}
+          <button type="button" class="theme-btn theme-btn-light hide-xs" data-action="toggle-theme" title="Switch theme" aria-label="Switch theme">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Add / Edit Transaction Modal -->
+  <div class="modal-backdrop" id="txModal" role="dialog" aria-modal="true" aria-labelledby="txModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="txModalTitle">Add Transaction</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="txModal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="txForm">
+        <div class="modal-body">
+          <input type="hidden" id="txId" name="id">
+          <input type="hidden" id="txType" name="type" value="expense">
+
+          <div class="form-field" style="margin-bottom: 16px;">
+            <span class="form-label">Transaction Type</span>
+            <div class="segmented segmented-full" id="txTypeToggle">
+              <button type="button" data-type="expense" class="active">Expense</button>
+              <button type="button" data-type="income">Income</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="txAmount">Amount ({{ currency_symbol }})</label>
+              <input class="input tabular" id="txAmount" name="amount" type="number" step="0.01" min="0.01" placeholder="0.00" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="txDate">Date</label>
+              <input class="input tabular" id="txDate" name="transaction_date" type="date" value="{{ today_iso }}" required>
+            </div>
+            <div class="form-field span-2">
+              <label class="form-label" for="txDescription">Description</label>
+              <input class="input" id="txDescription" name="description" type="text" maxlength="120" placeholder="e.g., Whole Foods Groceries" required>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="txCategory">Category</label>
+              <select class="select" id="txCategory" name="category_id" required></select>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="txPayment">Payment Method</label>
+              <select class="select" id="txPayment" name="payment_method">
+                {% for key, label in payment_method_labels.items() %}
+                  <option value="{{ key }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-field span-2">
+              <label class="form-label" for="txNotes">Notes (optional)</label>
+              <textarea class="textarea" id="txNotes" name="notes" placeholder="Add context, receipt reference, or memo..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="txModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="txSubmitBtn">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Confirm Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmModalTitle">Confirm Action</h2>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="confirmModal" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="text-secondary" style="font-size: 0.9rem;">Are you sure you want to proceed?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="confirmModal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmModalOk">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Global App Config -->
+  <script>
+    window.FINORA = {
+      currencySymbol: {{ currency_symbol | tojson }},
+      theme: {{ current_theme | tojson }},
+      todayIso: {{ today_iso | tojson }},
+      currentYear: {{ current_year | tojson }},
+      currentMonth: {{ current_month | tojson }},
+      categories: {{ (categories if categories is defined else []) | tojson }},
+      dateFormat: {{ settings.get("date_format", "YYYY-MM-DD") | tojson }},
+      alertPct: {{ settings.get("monthly_budget_alert_pct", "80") | int }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

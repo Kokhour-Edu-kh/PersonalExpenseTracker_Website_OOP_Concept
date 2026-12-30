@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% set page_title = title %}
+
+{% block header_title %}Error {{ code }}{% endblock %}
+{% block header_subtitle %}{{ app_tagline }}{% endblock %}
+
+{% block content %}
+  <section class="card empty-state" style="padding: 64px 24px;">
+    <div class="empty-icon" style="width:64px; height:64px; font-size:1.4rem; font-weight:800;">{{ code }}</div>
+    <h2 class="empty-title" style="font-size:1.35rem;">{{ title }}</h2>
+    <p class="empty-desc">{{ message }}</p>
+    <div class="empty-actions">
+      <a href="{{ url_for('pages.dashboard') }}" class="btn btn-primary">Return to Dashboard</a>
+    </div>
+  </section>
+{% endblock %}
