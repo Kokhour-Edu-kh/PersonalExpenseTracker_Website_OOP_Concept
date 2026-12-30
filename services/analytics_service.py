@@ -131,7 +131,6 @@ class AnalyticsService:
                 }
             )
         return items
-
     def get_monthly_cashflow(
         self,
         *,
